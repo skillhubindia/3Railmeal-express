@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RailMeal Express 🚂🍱</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #fff8f0; color: #333; }
+    header, section, footer { padding: 20px; }
+    header { background: #d32f2f; color: white; text-align: center; }
+    nav a { margin: 0 10px; color: white; text-decoration: none; font-weight: bold; }
+    .menu-item { border: 1px solid #ccc; padding: 10px; margin: 10px; background: #fff; }
+    .menu-item img { width: 100px; height: 100px; object-fit: cover; }
+    .cart { background: #ffeb3b; padding: 10px; margin-top: 10px; }
+    .form-group { margin-bottom: 10px; }
+    footer { background: #f44336; color: white; text-align: center; }
+    button { background: #d32f2f; color: white; padding: 10px; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>RailMeal Express 🚂🍱</h1>
+  <p>Delicious meals delivered right to your train seat!</p>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#order">Order</a>
+    <a href="#delivery">Delivery Info</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="menu">
+  <h2>🍽️ Our Menu</h2>
+  <div class="menu-item">
+    <img src="https://via.placeholder.com/100" alt="Veg Thali" />
+    <h3>Veg Thali – ₹120</h3>
+    <button onclick="addToCart('Veg Thali', 120)">Add to Cart</button>
+  </div>
+  <div class="menu-item">
+    <img src="https://via.placeholder.com/100" alt="Non-Veg Thali" />
+    <h3>Non-Veg Thali – ₹150</h3>
+    <button onclick="addToCart('Non-Veg Thali', 150)">Add to Cart</button>
+  </div>
+  <div class="menu-item">
+    <img src="https://via.placeholder.com/100" alt="Snacks" />
+    <h3>Snacks – ₹50</h3>
+    <button onclick="addToCart('Snacks', 50)">Add to Cart</button>
+  </div>
+  <div class="menu-item">
+    <img src="https://via.placeholder.com/100" alt="Tea" />
+    <h3>Tea – ₹20</h3>
+    <button onclick="addToCart('Tea', 20)">Add to Cart</button>
+  </div>
+  <div class="menu-item">
+    <img src="https://via.placeholder.com/100" alt="Coffee" />
+    <h3>Coffee – ₹30</h3>
+    <button onclick="addToCart('Coffee', 30)">Add to Cart</button>
+  </div>
+</section>
+
+<section id="order">
+  <h2>🛒 Your Order</h2>
+  <div class="cart" id="cart"></div>
+  <h3>💳 Payment Options</h3>
+  <p>We accept UPI, Credit/Debit Cards, and Net Banking.</p>
+</section>
+
+<section id="delivery">
+  <h2>🚉 Delivery Info</h2>
+  <form>
+    <div class="form-group">
+      <label>Train Number:</label><br />
+      <input type="text" />
+    </div>
+    <div class="form-group">
+      <label>Coach & Seat Number:</label><br />
+      <input type="text" />
+    </div>
+    <div class="form-group">
+      <label>Station for Delivery:</label><br />
+      <input type="text" />
+    </div>
+    <button type="submit">Place Order</button>
+  </form>
+</section>
+
+<section id="contact">
+  <h2>📞 Contact & Support</h2>
+  <p>Phone: +91-9876543210</p>
+  <p>WhatsApp: +91-9876543210</p>
+  <p>Email: support@railmealexpress.in</p>
+</section>
+
+<footer>
+  <p>© 2025 RailMeal Express. Delivering happiness on tracks!</p>
+</footer>
+
+<script>
+  let cartItems = [];
+  function addToCart(item, price) {
+    cartItems.push({ item, price });
+    displayCart();
+  }
+  function displayCart() {
+    const cart = document.getElementById('cart');
+    cart.innerHTML = cartItems.map(i => `<p>${i.item} – ₹${i.price}</p>`).join('');
+    const total = cartItems.reduce((sum, i) => sum + i.price, 0);
+    cart.innerHTML += `<strong>Total: ₹${total}</strong>`;
+  }
+</script>
+
+</body>
+</html>
